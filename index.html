@@ -971,6 +971,25 @@
     h2 { font-size: clamp(1.55rem, 7vw, 2rem); }
   }
 
+
+  /* Videos (click-to-play YouTube) */
+  #videos { background: var(--navy); }
+  .vid-row { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem 0 1.2rem; margin-top: 2.5rem; }
+  .vid-row > figure { flex: 0 0 min(340px, 82vw); scroll-snap-align: start; margin: 0; }
+  .vid-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .vid-frame { position: relative; aspect-ratio: 16/9; background: var(--deep); }
+  .vid-frame iframe, .vid-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vid-play { padding: 0; cursor: pointer; background: none; }
+  .vid-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vid-btn { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(10,14,42,.82); }
+  .vid-btn::after { content: ""; position: absolute; left: 23px; top: 17px; border-left: 18px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .vid-play:hover .vid-btn, .vid-play:focus-visible .vid-btn { background: var(--blue); }
+  .vid-card figcaption { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+  .vid-card figcaption b { font-size: .95rem; line-height: 1.35; color: var(--white); }
+  .vid-card figcaption span { font-size: .85rem; line-height: 1.5; color: var(--muted); }
+  .vid-more { margin-top: 1rem; text-align: center; }
+  .vid-more a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+  .vid-more a:hover { text-decoration: underline; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://automatexion.com/#site","url":"https://automatexion.com/","name":"AutomateXion","inLanguage":"en"},{"@type":"ItemList","name":"AutomateXion products","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"XionERP","url":"https://automatexion.com/xionerp.html"}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"XionConnect","url":"https://automatexion.com/xionconnect.html"}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Xion Transform","url":"https://automatexion.com/transform.html"}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Xion Webstore","url":"https://automatexion.com/xionwebstore.html"}}]}]}</script>
 </head>
@@ -1504,6 +1523,41 @@
   </div>
 </section>
 
+<!-- VIDEOS -->
+<section id="videos" aria-label="Videos: AutomateXion and XionERP">
+  <div class="section-label">Watch</div>
+  <h2>See <span>XionERP in Action</span></h2>
+  <p class="section-intro">Short videos on real screens: who we are, the CEO dashboard on mobile, the order journey, trading and distribution, POS and manufacturing. Press play to watch.</p>
+  <div class="vid-row" role="list">
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="VhifVEo7804" data-title="AutomateXion &amp; XionERP | Cloud ERP for Qatar, UAE, Oman, Sri Lanka" aria-label="Play video: AutomateXion &amp; XionERP | Cloud ERP for Qatar, UAE, Oman, Sri Lanka"><img src="https://i.ytimg.com/vi/VhifVEo7804/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>AutomateXion &amp; XionERP | Cloud ERP for Qatar, UAE, Oman, Sri Lanka</b><span>Who we are and what XionERP does.</span></figcaption>
+    </figure>
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="bSnSdI67i4g" data-title="CEO Dashboard on Mobile | Live Business Numbers Anywhere" aria-label="Play video: CEO Dashboard on Mobile | Live Business Numbers Anywhere"><img src="https://i.ytimg.com/vi/bSnSdI67i4g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>CEO Dashboard on Mobile | Live Business Numbers Anywhere</b><span>Live business numbers on your phone.</span></figcaption>
+    </figure>
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="DZDtFqTpas4" data-title="WhatsApp Order to Invoice: Sales Order Journey in Cloud ERP" aria-label="Play video: WhatsApp Order to Invoice: Sales Order Journey in Cloud ERP"><img src="https://i.ytimg.com/vi/DZDtFqTpas4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>WhatsApp Order to Invoice: Sales Order Journey in Cloud ERP</b><span>From a WhatsApp message to a posted invoice.</span></figcaption>
+    </figure>
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="xSrpj3wqrmI" data-title="ERP Software for Trading &amp; Distribution Companies" aria-label="Play video: ERP Software for Trading &amp; Distribution Companies"><img src="https://i.ytimg.com/vi/xSrpj3wqrmI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>ERP Software for Trading &amp; Distribution Companies</b><span>Imports, warehouse, vans and distributors in one system.</span></figcaption>
+    </figure>
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="nj4KQvsGuzU" data-title="POS Software with Multi-Branch Stock &amp; Accounting" aria-label="Play video: POS Software with Multi-Branch Stock &amp; Accounting"><img src="https://i.ytimg.com/vi/nj4KQvsGuzU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>POS Software with Multi-Branch Stock &amp; Accounting</b><span>Counter checkout, live stock and accounts together.</span></figcaption>
+    </figure>
+    <figure class="vid-card">
+      <div class="vid-frame"><button type="button" class="vid-play" data-vid="hPXlFCPZWnw" data-title="Garment Manufacturing ERP: Planning, Cutting, Sewing Floor, DHU" aria-label="Play video: Garment Manufacturing ERP: Planning, Cutting, Sewing Floor, DHU"><img src="https://i.ytimg.com/vi/hPXlFCPZWnw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vid-btn" aria-hidden="true"></span></button></div>
+      <figcaption><b>Garment Manufacturing ERP: Planning, Cutting, Sewing Floor, DHU</b><span>The whole factory, from first sketch to final carton.</span></figcaption>
+    </figure>
+  </div>
+  <p class="vid-more"><a href="https://www.youtube.com/@XionERP" target="_blank" rel="noopener">Watch more and subscribe on YouTube ›</a></p>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AutomateXion & XionERP | Cloud ERP for Qatar, UAE, Oman, Sri Lanka", "description": "Who we are and what XionERP does.", "thumbnailUrl": "https://i.ytimg.com/vi/VhifVEo7804/hqdefault.jpg", "uploadDate": "2026-11-20", "embedUrl": "https://www.youtube-nocookie.com/embed/VhifVEo7804", "contentUrl": "https://www.youtube.com/watch?v=VhifVEo7804"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "CEO Dashboard on Mobile | Live Business Numbers Anywhere", "description": "Live business numbers on your phone.", "thumbnailUrl": "https://i.ytimg.com/vi/bSnSdI67i4g/hqdefault.jpg", "uploadDate": "2026-12-13", "embedUrl": "https://www.youtube-nocookie.com/embed/bSnSdI67i4g", "contentUrl": "https://www.youtube.com/watch?v=bSnSdI67i4g"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "WhatsApp Order to Invoice: Sales Order Journey in Cloud ERP", "description": "From a WhatsApp message to a posted invoice.", "thumbnailUrl": "https://i.ytimg.com/vi/DZDtFqTpas4/hqdefault.jpg", "uploadDate": "2026-11-28", "embedUrl": "https://www.youtube-nocookie.com/embed/DZDtFqTpas4", "contentUrl": "https://www.youtube.com/watch?v=DZDtFqTpas4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "ERP Software for Trading & Distribution Companies", "description": "Imports, warehouse, vans and distributors in one system.", "thumbnailUrl": "https://i.ytimg.com/vi/xSrpj3wqrmI/hqdefault.jpg", "uploadDate": "2026-12-01", "embedUrl": "https://www.youtube-nocookie.com/embed/xSrpj3wqrmI", "contentUrl": "https://www.youtube.com/watch?v=xSrpj3wqrmI"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "POS Software with Multi-Branch Stock & Accounting", "description": "Counter checkout, live stock and accounts together.", "thumbnailUrl": "https://i.ytimg.com/vi/nj4KQvsGuzU/hqdefault.jpg", "uploadDate": "2026-11-20", "embedUrl": "https://www.youtube-nocookie.com/embed/nj4KQvsGuzU", "contentUrl": "https://www.youtube.com/watch?v=nj4KQvsGuzU"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Garment Manufacturing ERP: Planning, Cutting, Sewing Floor, DHU", "description": "The whole factory, from first sketch to final carton.", "thumbnailUrl": "https://i.ytimg.com/vi/hPXlFCPZWnw/hqdefault.jpg", "uploadDate": "2026-11-30", "embedUrl": "https://www.youtube-nocookie.com/embed/hPXlFCPZWnw", "contentUrl": "https://www.youtube.com/watch?v=hPXlFCPZWnw"}]</script>
+</section>
+
 <!-- XIONCONNECT PAGE -->
 <section id="xionconnect" aria-label="XionConnect — Omnichannel Social Platform">
   <div class="section-label">XionConnect</div>
@@ -2021,6 +2075,18 @@
     });
   }, { threshold: 0.1 });
   if (heroVideo && heroSection) videoObserver.observe(heroSection);
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.vid-play');
+  if (!b) return;
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-vid') + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('data-title');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});
 </script>
 </body>
 </html>
