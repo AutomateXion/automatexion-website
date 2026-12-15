@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0e2a">
+<title>WhatsApp Chatbot &amp; AI Agent for Sri Lanka | XionConnect</title>
+<meta name="description" content="A WhatsApp chatbot and AI agent for Sri Lankan businesses: answers in Sinhala and English from your own content, routes chats and hands over to a person.">
+<link rel="canonical" href="https://automatexion.com/whatsapp-chatbot-sri-lanka.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e2a; --deep: #0d1235; --blue: #1a2bff; --cyan: #00c8ff;
+    --white: #f0f4ff; --muted: #8890b8; --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08); --danger: #ff6b8b;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; line-height: 1.55; }
+  a { color: var(--cyan); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem 5vw; background: rgba(10,14,42,0.85); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo-img { height: 38px; width: auto; display: block; filter: brightness(1.1); mix-blend-mode: screen; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: .85rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--cyan); }
+  /* ── Products dropdown (nav) ── */
+  .nav-links li.has-menu { position: relative; }
+  .nav-links li.has-menu > a { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+  .nav-links li.has-menu > a::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .nav-menu {
+    position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px);
+    min-width: 330px; padding: .5rem; margin-top: .9rem;
+    background: rgba(13,18,53,.98); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+    opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s;
+    list-style: none;
+  }
+  .nav-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -1rem; height: 1rem; }
+  .nav-links li.has-menu:hover > .nav-menu, .nav-links li.has-menu:focus-within > .nav-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .nav-menu a { display: grid; grid-template-columns: 32px 1fr; column-gap: .8rem; align-items: center; padding: .7rem .9rem; border-radius: 8px; text-transform: none; letter-spacing: 0; font-size: .9rem; color: var(--white); }
+  .nav-menu a img { grid-row: 1 / span 2; width: 32px; height: 32px; object-fit: contain; }
+  .nav-menu a small { display: block; font-size: .74rem; color: var(--muted); margin-top: .15rem; font-weight: 400; }
+  .nav-menu a:hover { background: rgba(26,43,255,.18); color: var(--white); }
+  .nav-menu a.active, .nav-links > li > a.active { color: var(--cyan); }
+  .nav-cta { background: var(--blue); color: #fff; border-radius: 6px; padding: .6rem 1.4rem; font-size: .85rem; font-weight: 600; font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: var(--cyan); color: var(--navy); }
+
+  header.hero { padding: 9rem 5vw 3rem; max-width: 1100px; margin: 0 auto; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  h1 { font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(90deg, var(--cyan), #6f7bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin-top: 1.2rem; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 5vw 5rem; }
+  .count { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .jobs { display: grid; gap: 1.1rem; }
+  .job {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.6rem 1.8rem; display: grid; grid-template-columns: 1fr auto; gap: .6rem 2rem; align-items: start;
+    transition: border-color .2s, background .2s;
+  }
+  .job:hover { border-color: rgba(0,200,255,0.35); background: rgba(255,255,255,0.06); }
+  .job h2 { font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 1.35rem; font-weight: 700; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
+  .tag { font-size: .75rem; color: var(--white); background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: .22rem .65rem; border-radius: 999px; }
+  .tag.ref { color: var(--muted); }
+  .apply { align-self: center; background: var(--blue); color: #fff; text-decoration: none; font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-size: .9rem; padding: .75rem 1.5rem; border-radius: 8px; white-space: nowrap; transition: background .2s, transform .2s; }
+  .apply:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  details { grid-column: 1 / -1; margin-top: .4rem; }
+  summary { cursor: pointer; color: var(--cyan); font-size: .88rem; font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '+ '; }
+  details[open] summary::before { content: '\2212 '; }
+  .desc { margin-top: .9rem; color: #c8cdea; font-size: .95rem; white-space: pre-line; }
+  .desc h3 { font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 .3rem; }
+
+  .state { border: 1px dashed var(--border); border-radius: 14px; padding: 2.4rem 1.8rem; text-align: center; color: var(--muted); }
+  .state strong { display: block; color: var(--white); font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 1.2rem; margin-bottom: .4rem; }
+  .state.error { border-color: rgba(255,107,139,0.45); }
+  .state.error strong { color: var(--danger); }
+  .skeleton { height: 120px; border-radius: 14px; background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.07), rgba(255,255,255,0.03)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .how { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .how div { background: var(--deep); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem; }
+  .how b { display: block; font-family: 'Inter', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: var(--cyan); font-size: .8rem; letter-spacing: .1em; margin-bottom: .35rem; }
+  .how p { color: var(--muted); font-size: .9rem; }
+
+  footer { padding: 2rem 5vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--deep); font-size: .8rem; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration: none; margin-left: 1.2rem; }
+  footer a:hover { color: var(--cyan); }
+
+  @media (max-width: 900px) { .nav-links { display: none; } }
+  @media (max-width: 640px) {
+    nav { padding: .9rem 16px; }
+    .nav-logo-img { height: 30px; }
+    header.hero { padding: 7.5rem 16px 2rem; }
+    main { padding: 0 16px 4rem; }
+    .job { grid-template-columns: 1fr; padding: 1.3rem; }
+    .apply { justify-self: start; }
+    footer { padding: 1.6rem 16px; }
+    footer a { margin: 0 1rem 0 0; }
+  }
+
+  .sec{margin-top:3rem}.sec h2{font-size:1.5rem;font-weight:700;margin-bottom:.8rem}.sec p{color:#c8cdea;max-width:760px;margin-bottom:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+  .card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.3rem}
+  .card b{display:block;font-size:1rem;margin-bottom:.3rem}.card span{color:var(--muted);font-size:.9rem}
+  .faq details{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.7rem}
+  .faq summary{color:var(--white);font-weight:600;font-size:1rem}.faq summary::before{content:''}.faq p{margin:.7rem 0 0;color:#c8cdea}
+  .cta{margin-top:3rem;background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center}
+  .cta a.apply{display:inline-block;margin-top:1rem}
+  footer span:last-child{display:flex;flex-wrap:wrap;gap:.4rem 0;min-width:0}
+  .related{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}.related a{font-size:.85rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:999px;text-decoration:none}
+</style>
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AutomateXion">
+<meta property="og:title" content="WhatsApp Chatbot &amp; AI Agent for Sri Lanka | XionConnect">
+<meta property="og:description" content="A WhatsApp chatbot and AI agent for Sri Lankan businesses: answers in Sinhala and English from your own content, routes chats and hands over to a person.">
+<meta property="og:url" content="https://automatexion.com/whatsapp-chatbot-sri-lanka.html">
+<meta property="og:image" content="https://automatexion.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WhatsApp Chatbot &amp; AI Agent for Sri Lanka | XionConnect">
+<meta name="twitter:description" content="A WhatsApp chatbot and AI agent for Sri Lankan businesses: answers in Sinhala and English from your own content, routes chats and hands over to a person.">
+<meta name="twitter:image" content="https://automatexion.com/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AutomateXion", "item": "https://automatexion.com/"}, {"@type": "ListItem", "position": 2, "name": "XionConnect", "item": "https://automatexion.com/xionconnect.html"}, {"@type": "ListItem", "position": 3, "name": "WhatsApp chatbot in Sri Lanka", "item": "https://automatexion.com/whatsapp-chatbot-sri-lanka.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does XionConnect have a WhatsApp chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An AI agent can answer common questions day and night, and step-by-step workflows can start from keywords, ads or the inbox."}}, {"@type": "Question", "name": "Does the AI agent speak Sinhala?", "acceptedAnswer": {"@type": "Answer", "text": "You can write your answers in Sinhala and English so the agent replies in the customer's language."}}, {"@type": "Question", "name": "Can a person take over?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at any point. The agent steps back the moment a person joins the chat."}}, {"@type": "Question", "name": "Is it a separate product from the inbox?", "acceptedAnswer": {"@type": "Answer", "text": "No. The AI agent and workflows are part of the XionConnect WhatsApp platform."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "From $25 a month with 1 user and 1 number; extra users are free."}}]}]}</script>
+</head>
+<body>
+
+<nav role="navigation" aria-label="Main Navigation">
+  <a href="/"><img src="/media/aa6a5b5968.jpg" alt="AutomateXion" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#capabilities">Services</a></li>
+    <li class="has-menu"><a href="/#products" aria-haspopup="true">Products</a>
+      <ul class="nav-menu">
+        <li><a href="xionerp.html"><img src="/menu-mark-erp.png" alt="" width="32" height="32">XionERP<small>Cloud ERP with e-invoicing</small></a></li>
+        <li><a href="xionconnect.html"><img src="/menu-mark-connect.png" alt="" width="32" height="32">XionConnect<small>Omnichannel social inbox</small></a></li>
+        <li><a href="transform.html"><img src="/menu-mark-transform.png" alt="" width="32" height="32">Xion Transform<small>Digital transformation platform</small></a></li>
+        <li><a href="xionwebstore.html"><img src="/menu-mark-webstore.png" alt="" width="32" height="32">Xion Webstore<small>Online shop connected to XionERP</small></a></li>
+      </ul>
+    </li>
+    <li><a href="xionerp.html"><img src="/menu-mark-erp.png" alt="" width="32" height="32">XionERP</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="/#contact">Contact us</a>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">WhatsApp chatbot in Sri Lanka</div>
+  <h1>WhatsApp chatbot and AI agent for businesses in <span>Sri Lanka</span>.</h1>
+  <p class="lead">Let AI take the first reply on WhatsApp. XionConnect answers common questions from your own content, collects details, and hands the chat to a person the moment it matters.</p>
+</header>
+<main>
+  <section class="sec"><h2>What the AI agent does</h2><div class="grid"><div class="card"><b>Answers from your content</b><span>Order status, opening hours, prices and how-to questions, in your tone.</span></div><div class="card"><b>Collects details</b><span>Asks for name, order number or location, then passes the answers to your team.</span></div><div class="card"><b>Routes the chat</b><span>Assigns by keyword, language, working hours or customer tag.</span></div><div class="card"><b>Hands over</b><span>A person can take over any chat, with the whole conversation attached.</span></div></div></section>
+  <section class="sec"><h2>How a chat flows</h2><ol style="padding-left:1.2rem;display:grid;gap:.7rem;margin-bottom:1.2rem"><li><b>A message arrives.</b> From WhatsApp or another connected channel.</li><li><b>The AI understands the intent.</b> Order, price, complaint or something else.</li><li><b>It replies or asks.</b> It answers, or asks for missing details.</li><li><b>A person steps in.</b> The chat goes to the right agent with its history.</li></ol></section>
+  <section class="sec"><h2>Sinhala and English</h2><p>Your answers can be written in Sinhala and English, so the agent replies in the language the customer used.</p></section>
+  <section class="sec"><h2>Where it helps most</h2><p>Shops and online stores answering stock and delivery questions, hotels and tour operators answering booking enquiries, clinics and schools answering opening hours and fees, and service companies collecting a fault description before a technician is assigned.</p></section>
+  <section class="sec"><h2>Cost</h2><p>XionConnect is priced in US dollars: the WhatsApp platform is $25 a month with 1 user and 1 WhatsApp number, extra users are free, and an extra number is $10 a month. The Social platform is $100 a month. WhatsApp message charges are billed by Meta and ad budgets are paid to Meta, Google or TikTok, so they are not part of the platform price.</p></section>
+  <section class="sec faq"><h2>Questions</h2><details><summary>Does XionConnect have a WhatsApp chatbot?</summary><p>Yes. An AI agent can answer common questions day and night, and step-by-step workflows can start from keywords, ads or the inbox.</p></details><details><summary>Does the AI agent speak Sinhala?</summary><p>You can write your answers in Sinhala and English so the agent replies in the customer&#x27;s language.</p></details><details><summary>Can a person take over?</summary><p>Yes, at any point. The agent steps back the moment a person joins the chat.</p></details><details><summary>Is it a separate product from the inbox?</summary><p>No. The AI agent and workflows are part of the XionConnect WhatsApp platform.</p></details><details><summary>What does it cost?</summary><p>From $25 a month with 1 user and 1 number; extra users are free.</p></details></section>
+  <div class="cta"><h2>See XionConnect on your own number</h2><p style="margin:.5rem auto 0">Tell us your country and what you want WhatsApp to do, and we will come back with a clear next step.</p><a class="apply" href="/#contact">Request a demo</a></div>
+  <div class="related"><a href="/whatsapp-business-api-sri-lanka.html">WhatsApp API Sri Lanka</a><a href="/whatsapp-api-pricing-sri-lanka.html">WhatsApp API pricing Sri Lanka</a><a href="/whatsapp-business-api-provider.html">WhatsApp API provider</a><a href="/whatsapp-business-api-qatar.html">WhatsApp API Qatar</a><a href="/xionconnect.html">XionConnect</a></div>
+</main>
+
+<footer>
+  <span>© 2026 AutomateXion. Oman · Sri Lanka</span>
+  <span><a href="/">Home</a><a href="/digital-transformation-consultancy.html">Consultancy</a><a href="/rpa-services.html">RPA</a><a href="/business-process-automation.html">Automation</a><a href="/ai-enabled-cloud-erp.html">AI ERP</a><a href="/claude-integrated-cloud-erp.html">Claude ERP</a><a href="xionerp.html">XionERP</a><a href="mailto:info@automatexion.com">info@automatexion.com</a></span>
+</footer>
+
+<script src="https://cloud.xionerp.com/sales-api/sales/public/webchat/webchat.js" data-key="wc_f1f88f0ce7c65a081cba0ffbc6d0c3" async></script>
+</body>
+</html>
