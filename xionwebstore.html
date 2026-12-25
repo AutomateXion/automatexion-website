@@ -189,14 +189,26 @@ section{padding-block:clamp(56px,8vw,104px)}
 .vs td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
 .vs td.them{color:var(--ink-2)}
 .vsnote{margin-top:14px;font-size:.84rem;color:var(--ink-2);max-width:80ch}
-.hubwrap{background:var(--night);border-radius:24px;padding:clamp(16px,3vw,34px);overflow-x:auto}
-.hubwrap svg{display:block;min-width:760px;width:100%;height:auto}
-.hubwrap .ln{stroke:#3a5a8f;stroke-width:1.6;fill:none}
-.hubwrap .pill{fill:#12284d;stroke:#2f4d80;stroke-width:1.4}
-.hubwrap .pt{font:600 14px var(--font-body);fill:#e6eefb}
-.hubwrap .ps{font:500 11.5px var(--font-body);fill:#9fb3d3}
-.hubwrap .core{fill:var(--orange-bright)}
-.hubwrap .ct{font:700 17px var(--font-display);fill:#fff}
+.hubwrap{background:radial-gradient(120% 90% at 50% 0%,#12305f 0%,var(--night) 60%);border-radius:24px;padding:clamp(14px,3vw,34px);box-shadow:0 20px 50px -24px rgba(10,26,51,.6)}
+.hubwrap svg{display:block;width:100%;height:auto}
+.hubwrap .hl{font:600 11px var(--font-body);letter-spacing:.16em;fill:#7f97bd}
+.hubwrap .ring{fill:none;stroke:#fb923c;stroke-opacity:.35;stroke-width:1.2;stroke-dasharray:2 7}.hubwrap .ring.r2{stroke-opacity:.2}
+.hubwrap .ln{stroke:#2f4d80;stroke-width:1.6;fill:none}
+.hubwrap .flow{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 11}
+.hubwrap .flow.sell{stroke:#5eead4}.hubwrap .flow.run{stroke:#7ab0ff}
+.hubwrap .pill{fill:#10264a;stroke:#2f4d80;stroke-width:1.3}
+.hubwrap .nd.sell .pill{stroke:#2a7f84}.hubwrap .nd.sell .ib{fill:#0f3a47}.hubwrap .nd.sell .ico{stroke:#5eead4}
+.hubwrap .nd.run .ib{fill:#142f66}.hubwrap .nd.run .ico{stroke:#8fbaff}
+.hubwrap .ico{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hubwrap .pt{font:600 15px var(--font-body);fill:#eef4ff}
+.hubwrap .ps{font:500 12px var(--font-body);fill:#9fb3d3}
+.hubwrap .core{fill:url(#hg);filter:drop-shadow(0 0 22px rgba(251,146,60,.55))}
+.hubwrap .ct{font:700 18px var(--font-display);fill:#fff}.hubwrap .cs{font:500 11.5px var(--font-body);fill:#ffe7d6}
+.hubgrid{display:none;list-style:none;margin:0;padding:0;gap:10px;grid-template-columns:1fr 1fr}
+.hubgrid li{background:#10264a;border:1px solid #2f4d80;border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.hubgrid li.sell{border-color:#2a7f84}.hubgrid b{color:#eef4ff;font-size:.9rem}.hubgrid span{color:#9fb3d3;font-size:.78rem}
+@media(max-width:760px){.hubwrap svg{display:none}.hubgrid{display:grid}}
+@media(prefers-reduced-motion:no-preference){.hubwrap .flow{animation:hubflow 1.4s linear infinite}@keyframes hubflow{to{stroke-dashoffset:-12}}}
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}th{font:600 .74rem var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);background:var(--soft)}tr:last-child td{border-bottom:0}td:first-child{font-weight:600;white-space:nowrap}td{color:var(--ink-2)}td:first-child{color:var(--ink)}
@@ -314,25 +326,27 @@ footer{background:#07132a;color:#b9c4d6;padding-block:56px 36px}
 
 <section id="hub"><div class="wrap">
   <div class="head center"><div class="eyebrow">One system behind the shop</div><h2>Everything the shop touches is already in XionERP</h2><p class="lead">The shop does not copy your data. It reads it, and every order it takes goes straight into the same books.</p></div>
-  <div class="hubwrap"><svg viewBox="0 0 960 440" role="img" aria-label="Xion Webstore connected to stock, POS, accounts, customers, WhatsApp, Google and Meta feeds, delivery and returns, and loyalty and vouchers">
-    <line class="ln" x1="480" y1="220" x2="480" y2="55"/>
-    <line class="ln" x1="480" y1="220" x2="742" y2="103"/>
-    <line class="ln" x1="480" y1="220" x2="850" y2="220"/>
-    <line class="ln" x1="480" y1="220" x2="742" y2="337"/>
-    <line class="ln" x1="480" y1="220" x2="480" y2="385"/>
-    <line class="ln" x1="480" y1="220" x2="218" y2="337"/>
-    <line class="ln" x1="480" y1="220" x2="110" y2="220"/>
-    <line class="ln" x1="480" y1="220" x2="218" y2="103"/>
-    <rect class="pill" x="388" y="28" width="184" height="54" rx="14"/><text class="pt" x="480" y="52" text-anchor="middle">Live stock</text><text class="ps" x="480" y="70" text-anchor="middle">shared with POS</text>
-    <rect class="pill" x="650" y="76" width="184" height="54" rx="14"/><text class="pt" x="742" y="100" text-anchor="middle">POS</text><text class="ps" x="742" y="118" text-anchor="middle">counter sales</text>
-    <rect class="pill" x="758" y="193" width="184" height="54" rx="14"/><text class="pt" x="850" y="217" text-anchor="middle">Accounts</text><text class="ps" x="850" y="235" text-anchor="middle">orders posted</text>
-    <rect class="pill" x="650" y="310" width="184" height="54" rx="14"/><text class="pt" x="742" y="334" text-anchor="middle">Customers</text><text class="ps" x="742" y="352" text-anchor="middle">prices and history</text>
-    <rect class="pill" x="388" y="358" width="184" height="54" rx="14"/><text class="pt" x="480" y="382" text-anchor="middle">WhatsApp</text><text class="ps" x="480" y="400" text-anchor="middle">XionConnect inbox</text>
-    <rect class="pill" x="126" y="310" width="184" height="54" rx="14"/><text class="pt" x="218" y="334" text-anchor="middle">Google and Meta</text><text class="ps" x="218" y="352" text-anchor="middle">product feeds, pixels</text>
-    <rect class="pill" x="18" y="193" width="184" height="54" rx="14"/><text class="pt" x="110" y="217" text-anchor="middle">Delivery and returns</text><text class="ps" x="110" y="235" text-anchor="middle">areas, charges, tracking</text>
-    <rect class="pill" x="126" y="76" width="184" height="54" rx="14"/><text class="pt" x="218" y="100" text-anchor="middle">Loyalty and vouchers</text><text class="ps" x="218" y="118" text-anchor="middle">points, coupons, gifts</text>
-    <circle class="core" cx="480" cy="220" r="74"/><text class="ct" x="480" y="218" text-anchor="middle">Xion Webstore</text><text class="ps" style="fill:#ffe7d6" x="480" y="239" text-anchor="middle">your shop, in XionERP</text>
-  </svg></div>
+  <div class="hubwrap"><svg viewBox="0 0 1000 500" role="img" aria-label="Xion Webstore at the centre, connected on one side to Google and Meta feeds, loyalty and vouchers, WhatsApp, and delivery and returns, and on the other to live stock, POS, customers and accounts">
+    <defs><radialGradient id="hg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></radialGradient></defs>
+    <text class="hl" x="40" y="30">SELL, PROMOTE AND DELIVER</text><text class="hl" x="960" y="30" text-anchor="end">RUN THE BUSINESS</text>
+    <circle class="ring" cx="500" cy="260" r="128"/><circle class="ring r2" cx="500" cy="260" r="104"/>
+    <path class="ln" d="M270,95 C346.02876515742406,95 346.02876515742406,212.0 422,212"/><path class="flow sell" d="M270,95 C346.02876515742406,95 346.02876515742406,212.0 422,212"/>
+    <g class="nd sell"><rect class="pill" x="40" y="61" width="230" height="68" rx="16"/><circle class="ib" cx="76" cy="95" r="21"/><g class="ico" transform="translate(76,95)"><path d="M-9 -3v6h4l9 5v-16l-9 5z M7 -5a5 5 0 0 1 0 10"/></g><text class="pt" x="108" y="92">Google and Meta</text><text class="ps" x="108" y="112">product feeds, pixels</text></g>
+    <path class="ln" d="M270,205 C342.16362798205495,205 342.16362798205495,244.0 414,244"/><path class="flow sell" d="M270,205 C342.16362798205495,205 342.16362798205495,244.0 414,244"/>
+    <g class="nd sell"><rect class="pill" x="40" y="171" width="230" height="68" rx="16"/><circle class="ib" cx="76" cy="205" r="21"/><g class="ico" transform="translate(76,205)"><path d="M-8 -2h16v10h-16z M-9.5 -6h19v4h-19z M0 -6v14 M0 -6c-3-5-8-3-5 0 M0 -6c3-5 8-3 5 0"/></g><text class="pt" x="108" y="202">Loyalty and vouchers</text><text class="ps" x="108" y="222">points, coupons, gifts</text></g>
+    <path class="ln" d="M270,315 C342.16362798205495,315 342.16362798205495,276.0 414,276"/><path class="flow sell" d="M270,315 C342.16362798205495,315 342.16362798205495,276.0 414,276"/>
+    <g class="nd sell"><rect class="pill" x="40" y="281" width="230" height="68" rx="16"/><circle class="ib" cx="76" cy="315" r="21"/><g class="ico" transform="translate(76,315)"><path d="M-8 -7h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4h-3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/></g><text class="pt" x="108" y="312">WhatsApp</text><text class="ps" x="108" y="332">XionConnect inbox</text></g>
+    <path class="ln" d="M270,425 C346.02876515742406,425 346.02876515742406,308.0 422,308"/><path class="flow sell" d="M270,425 C346.02876515742406,425 346.02876515742406,308.0 422,308"/>
+    <g class="nd sell"><rect class="pill" x="40" y="391" width="230" height="68" rx="16"/><circle class="ib" cx="76" cy="425" r="21"/><g class="ico" transform="translate(76,425)"><path d="M-10 -6h12v10h-12z M2 -2h6l4 4v2h-10"/><circle cx="-5" cy="7" r="2.2"/><circle cx="7" cy="7" r="2.2"/></g><text class="pt" x="108" y="422">Delivery and returns</text><text class="ps" x="108" y="442">areas, charges, tracking</text></g>
+    <path class="ln" d="M730,95 C653.971234842576,95 653.971234842576,212.0 578,212"/><path class="flow run" d="M730,95 C653.971234842576,95 653.971234842576,212.0 578,212"/>
+    <g class="nd run"><rect class="pill" x="730" y="61" width="230" height="68" rx="16"/><circle class="ib" cx="766" cy="95" r="21"/><g class="ico" transform="translate(766,95)"><path d="M0 -9l9 4.5v9l-9 4.5l-9 -4.5v-9z M-9 -4.5l9 4.5l9 -4.5 M0 0v9"/></g><text class="pt" x="798" y="92">Live stock</text><text class="ps" x="798" y="112">shared with POS</text></g>
+    <path class="ln" d="M730,205 C657.836372017945,205 657.836372017945,244.0 586,244"/><path class="flow run" d="M730,205 C657.836372017945,205 657.836372017945,244.0 586,244"/>
+    <g class="nd run"><rect class="pill" x="730" y="171" width="230" height="68" rx="16"/><circle class="ib" cx="766" cy="205" r="21"/><g class="ico" transform="translate(766,205)"><path d="M-9 -2h18v10h-18z M-6 -9h12v7h-12z M-5 2h2 M-1 2h2 M3 2h2 M-5 5h10"/></g><text class="pt" x="798" y="202">POS</text><text class="ps" x="798" y="222">counter sales</text></g>
+    <path class="ln" d="M730,315 C657.836372017945,315 657.836372017945,276.0 586,276"/><path class="flow run" d="M730,315 C657.836372017945,315 657.836372017945,276.0 586,276"/>
+    <g class="nd run"><rect class="pill" x="730" y="281" width="230" height="68" rx="16"/><circle class="ib" cx="766" cy="315" r="21"/><g class="ico" transform="translate(766,315)"><circle cx="0" cy="-4" r="4.5"/><path d="M-9 9a9 9 0 0 1 18 0"/></g><text class="pt" x="798" y="312">Customers</text><text class="ps" x="798" y="332">prices and history</text></g>
+    <path class="ln" d="M730,425 C653.971234842576,425 653.971234842576,308.0 578,308"/><path class="flow run" d="M730,425 C653.971234842576,425 653.971234842576,308.0 578,308"/>
+    <g class="nd run"><rect class="pill" x="730" y="391" width="230" height="68" rx="16"/><circle class="ib" cx="766" cy="425" r="21"/><g class="ico" transform="translate(766,425)"><path d="M-7 -9h14v18h-14z M-3.5 -4h7 M-3.5 0h7 M-3.5 4h4"/></g><text class="pt" x="798" y="422">Accounts</text><text class="ps" x="798" y="442">orders posted</text></g>
+    <circle class="core" cx="500" cy="260" r="84"/><text class="ct" x="500" y="256" text-anchor="middle">Xion Webstore</text><text class="cs" x="500" y="278" text-anchor="middle">your shop, in XionERP</text></svg><ul class="hubgrid" aria-hidden="false"><li class="sell"><b>Google and Meta</b><span>product feeds, pixels</span></li><li class="sell"><b>Loyalty and vouchers</b><span>points, coupons, gifts</span></li><li class="sell"><b>WhatsApp</b><span>XionConnect inbox</span></li><li class="sell"><b>Delivery and returns</b><span>areas, charges, tracking</span></li><li class="run"><b>Live stock</b><span>shared with POS</span></li><li class="run"><b>POS</b><span>counter sales</span></li><li class="run"><b>Customers</b><span>prices and history</span></li><li class="run"><b>Accounts</b><span>orders posted</span></li></ul></div>
 </div></section>
 
 <section><div class="wrap">
